@@ -1,0 +1,89 @@
+<nav class="navbar fixed top-0 w-full bg-gradient-to-r from-pink-400 to-pink-600 text-white shadow-md z-50">
+  <link href="https://cdn.tailwindcss.com" rel="stylesheet" />
+
+  <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+    <!-- Лого -->
+    <div class="flex items-center space-x-3">
+      <img src="/static/amore.png" alt="Logo" class="w-9 h-9 rounded-md" />
+      <span class="text-xl font-bold">Amoris</span>
+    </div>
+
+    <!-- Гамбургер (мобильный) -->
+    <button class="md:hidden text-white text-3xl" id="menuToggle">&#9776;</button>
+
+    <!-- Меню -->
+    <div class="hidden md:flex space-x-6 items-center" id="navbarMenu">
+
+      <a href="/main_menu.html" class="nav-link">🏠Главная</a>
+      <a href="/partner.html" class="nav-link">❤️Партнёр</a>
+      <a href="/find_friend.html" class="nav-link">🔍Найти друга</a>
+      <a href="/notification.html" id="notifLink" class="nav-link">🔔Уведомления</a>
+      <a href="/chat.html" class="nav-link">💬Чаты</a>
+      <a href="/profile.html" class="flex items-center space-x-2">
+        <img id="navAvatar" class="w-8 h-8 rounded-full border-2 border-white" src="/static/default_avatar.png" alt="Avatar" />
+        <span id="navUsername" class="font-medium">...</span>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- Мобильное меню — off-canvas справа -->
+  <div id="mobileMenu"
+       class="fixed top-16 right-0 w-64 h-screen bg-pink-600 text-white px-6 py-4 space-y-4 transform translate-x-full transition-transform duration-300 z-40 md:hidden">
+
+    <a href="/main_menu.html" class="block">Главная</a>
+    <a href="/partner.html" class="block">Партнёр</a>
+    <a href="/find_friend.html" class="block">Найти партнёра</a>
+    <a href="/notification.html" class="nav-link">Уведомления</a>
+
+    <div class="flex items-center space-x-3">
+      <img id="mobileNavAvatar" class="w-10 h-10 rounded-full border-2 border-white" src="/static/default_avatar.png" alt="Avatar" />
+      <span id="mobileNavUsername" class="font-semibold">...</span>
+    </div>
+
+    <button onclick="logout()" class="bg-white text-pink-600 font-bold px-4 py-1 rounded-full">
+      Выйти
+    </button>
+  </div>
+</nav>
+<style>
+  .nav-link {
+    transition: all 0.2s ease;
+  }
+  .nav-link.active {
+    font-weight: bold;
+    text-decoration: underline;
+    color: #facc15; /* Tailwind yellow-400 */
+  }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+    if (!user) return;
+
+    try {
+      const res = await fetch(`/partner/requests/${user.user_id}`);
+      const data = await res.json();
+
+      const navNotifLink = document.querySelector("a[href='/notification.html']");
+      if (navNotifLink && data.length > 0) {
+        // Проверка, существует ли уже бейдж
+        let badge = navNotifLink.querySelector(".notification-badge");
+        if (!badge) {
+          badge = document.createElement("span");
+          badge.className = "notification-badge absolute -top-2 -right-3 px-2 py-1 text-xs font-bold text-white bg-red-600 rounded-full";
+          badge.textContent = data.length;
+          navNotifLink.classList.add("relative"); // Для позиционирования бейджа
+          navNotifLink.appendChild(badge);
+        } else {
+          badge.textContent = data.length;
+          badge.classList.remove("hidden");
+        }
+      }
+    } catch (err) {
+      console.error("Ошибка при получении уведомлений:", err);
+    }
+  });
+
+</script>
+

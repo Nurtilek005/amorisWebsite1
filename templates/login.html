@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoveSite – Вход и Регистрация</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .toast {
+      background-color: #ec4899; /* ✔ Tailwind pink-500 */
+      color: white;
+      padding: 12px 20px;
+      margin-top: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in {
+      animation: fadeIn 0.4s ease-out;
+    }
+    .fade-out {
+      animation: fadeOut 0.4s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-10px); }
+    }
+  </style>
+  <style>
+  .tab { display: none; }
+  .tab.active { display: block; }
+</style>
+
+</head>
+<body class="min-h-screen bg-white font-sans">
+  <div class="flex flex-col md:flex-row min-h-screen">
+    <!-- Левая секция -->
+    <div class="md:w-1/2 flex items-center justify-center p-8">
+      <div class="w-full max-w-md">
+        <h2 class="text-2xl font-bold text-center mb-2">Добро пожаловать в Сайт знакомств</h2>
+        <p class="text-center text-pink-600 mb-6">Пожалуйста, введи свои данные для продолжения</p>
+
+        <div class="flex justify-center space-x-4 mb-4">
+          <button class="tab-btn font-medium text-gray-500" onclick="openTab(event, 'login')">Вход</button>
+          <button class="tab-btn font-medium text-gray-500" onclick="openTab(event, 'register')">Регистрация</button>
+        </div>
+
+        <!-- Вкладка Вход -->
+        <div id="login" class="tab active">
+          <div id="loginStep1">
+          <input type="text" id="loginInput" placeholder="E-mail или Логин" class="w-full px-4 py-2 mb-3 border rounded-xl" />
+          <input type="password" id="loginPassword" placeholder="Пароль" class="w-full px-4 py-2 mb-3 border rounded-xl" />
+          <div class="text-right mb-2">
+            <a href="#" id="forgotPasswordLink" class="text-sm text-pink-600 hover:underline">Восстановить пароль?</a>
+          </div>
+          <button id="loginBtn" class="w-full bg-pink-600 text-white font-bold py-2 rounded-xl hover:bg-pink-700">Войти</button>
+          <div class="text-center my-3 text-sm">или</div>
+          <a href="/auth/google" class="w-full flex items-center justify-center gap-2 bg-white border border-gray-300 py-2 rounded-xl text-sm hover:bg-gray-50">
+            <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" class="h-5" />
+            <span>Войти через Google</span>
+          </a>
+          </div>
+
+          <!-- Восстановление пароля -->
+          <div id="forgotStep" class="hidden mt-6">
+            <input type="email" id="resetEmail" placeholder="E-mail" class="w-full px-4 py-2 mb-3 border rounded-xl" />
+            <button id="sendResetCodeBtn" class="w-full bg-pink-500 text-white py-2 rounded-xl mb-3">Получить код</button>
+            <input type="text" id="resetCode" placeholder="Код из почты" class="w-full px-4 py-2 mb-3 border rounded-xl" />
+            <button id="verifyResetBtn" class="w-full bg-pink-500 text-white py-2 rounded-xl mb-3">Подтвердить код</button>
+            <input type="password" id="newPassword" placeholder="Новый пароль" class="w-full px-4 py-2 mb-3 border rounded-xl hidden" />
+            <button id="confirmNewPasswordBtn" class="w-full bg-pink-500 text-white py-2 rounded-xl hidden">Сменить пароль</button>
+          </div>
+        </div>
+
+        <!-- Вкладка Регистрация -->
+        <div id="register" class="tab hidden">
+          <div id="step1">
+            <input type="text" id="regName" placeholder="Имя" class="w-full px-4 py-2 mb-3 border rounded-xl" />
+            <input type="text" id="regSurname" placeholder="Фамилия" class="w-full px-4 py-2 mb-3 border rounded-xl" />
+            <input type="text" id="regUsername" placeholder="Имя пользователя" class="w-full px-4 py-2 mb-3 border rounded-xl" />
+            <input type="password" id="regPassword" placeholder="Пароль" class="w-full px-4 py-2 mb-3 border rounded-xl" />
+            <button id="nextStep" class="w-full bg-pink-600 text-white py-2 rounded-xl hover:bg-pink-700">Далее</button>
+          </div>
+          <div id="step2" class="hidden">
+            <input type="email" id="regEmail" placeholder="E-mail" class="w-full px-4 py-2 mb-3 border rounded-xl" />
+            <button id="sendCodeBtn" class="w-full bg-pink-600 text-white py-2 rounded-xl mb-2">Получить код</button>
+            <input type="text" id="emailCode" placeholder="Код из почты" class="w-full px-4 py-2 mb-2 border rounded-xl" />
+            <p class="text-xs text-gray-500 mb-2 text-center">Если код не пришёл, проверьте папку "Спам"</p>
+            <button id="verifyBtn" class="w-full bg-pink-600 text-white py-2 rounded-xl mb-2">Подтвердить код</button>
+            <button id="finalSubmit" class="w-full bg-pink-600 text-white py-2 rounded-xl" disabled>Завершить регистрацию</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Правая секция -->
+    <div class="md:w-1/2 w-full flex flex-col items-center justify-center bg-gradient-to-tr from-pink-300 to-pink-600 text-white p-8
+                md:rounded-l-2xl md:rounded-r-none rounded-none">
+      <img src="/static/amore.png" alt="Logo" class="w-40 h-40 rounded-2xl mb-6" />
+      <div class="text-center max-w-md">
+        <h4 class="text-2xl font-bold mb-3">К знакомствам подходим серьёзно</h4>
+        <p>О нас плохо думают лишь те кто хуже нас. А те кто лучше нас им не до нас.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50"></div>
+
+  <!-- Скрипты -->
+  <script src="/static/login.js"></script>
+  <script>
+    function openTab(event, tabId) {
+    // Убираем .active у всех вкладок
+    document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+
+    // Показываем нужную вкладку
+    document.getElementById(tabId).classList.add('active');
+
+    // Обновляем стили кнопок
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.remove('text-gray-700', 'border-pink-600', 'border-b-2');
+      btn.classList.add('text-gray-500');
+    });
+
+    event.currentTarget.classList.remove('text-gray-500');
+    event.currentTarget.classList.add('text-gray-700', 'border-pink-600', 'border-b-2');
+  }
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Установим активную вкладку "login" по умолчанию
+      const defaultTab = document.querySelector('.tab-btn[onclick*="login"]');
+      if (defaultTab) defaultTab.click();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Найти друга</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- jQuery и jQuery UI -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+  <!-- JS -->
+  <script defer src="/static/find_friend.js"></script>
+</head>
+<body class="bg-pink-100 font-sans min-h-screen pt-28">
+  {% include 'navbar.html' %}
+
+  <div class="max-w-md mx-auto">
+    <!-- Кнопка свернуть/развернуть -->
+    <div class="text-right mb-2">
+      <button id="toggleFilterBtn" class="text-pink-600 underline hover:text-pink-800 text-sm">
+        Свернуть фильтр ▲
+      </button>
+    </div>
+
+    <!-- Блок фильтра -->
+    <div id="filterBlock" class="transition-all duration-300 overflow-hidden rounded-3xl shadow-md bg-white">
+      <div id="filterContent" class="p-4">
+        <label class="block text-sm mb-1">Возраст от:</label>
+        <input type="number" id="ageFrom" class="w-full border rounded px-2 py-1 mb-2" value="18" />
+
+        <label class="block text-sm mb-1">до:</label>
+        <input type="number" id="ageTo" class="w-full border rounded px-2 py-1 mb-2" value="99" />
+
+        <label class="block text-sm mb-1">Страна:</label>
+        <input type="text" id="countryFilter" class="w-full border rounded px-2 py-1 mb-2" placeholder="Введите страну" />
+
+        <label class="block text-sm mb-1">Город:</label>
+        <input type="text" id="cityFilter" class="w-full border rounded px-2 py-1 mb-2" placeholder="Введите город" />
+
+        <label class="block text-sm mb-1">Пол:</label>
+        <select id="genderFilter" class="w-full border rounded px-2 py-1">
+          <option value="">Любой</option>
+          <option value="male">Мужской</option>
+          <option value="female">Женский</option>
+        </select>
+
+        <button id="applyFilterBtn" class="mt-4 bg-pink-500 text-white px-4 py-2 rounded w-full hover:bg-pink-600">
+          Применить
+        </button>
+      </div>
+    </div>
+
+    <!-- Карточка анкеты -->
+    <div id="profileCard" class="hidden mt-6 bg-white rounded-3xl shadow-lg p-6 text-center">
+      <img id="avatar" class="w-32 h-32 mx-auto rounded-full mb-4 object-cover" src="" alt="Аватар" />
+      <h2 id="name" class="text-xl font-semibold mb-1"></h2>
+      <p id="age" class="text-gray-600 text-sm mb-1"></p>
+      <p id="hobby" class="text-gray-600 text-sm mb-1"></p>
+      <p id="city" class="text-gray-600 text-sm mb-1"></p>
+      <p id="country" class="text-gray-600 text-sm mb-1"></p>
+      <p id="gender" class="text-gray-600 text-sm mb-3"></p>
+
+      <button id="sendRequestBtn" class="bg-pink-500 text-white px-4 py-2 rounded hover:bg-pink-600 mb-2">
+        Отправить заявку
+      </button>
+
+      <button id="nextBtn" class="bg-gray-200 text-gray-800 px-4 py-2 rounded hover:bg-gray-300">
+        Следующий человек →
+      </button>
+    </div>
+
+    <!-- Сообщение -->
+    <div id="notFoundMessage" class="hidden mt-4 text-center text-red-500 font-medium">
+      Анкет больше нет по заданным параметрам.
+    </div>
+  </div>
+</body>
+</html>

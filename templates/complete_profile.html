@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Заполнение анкеты</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="/static/complete_profile.js"></script>
+</head>
+<body class="bg-gradient-to-br from-pink-100 via-pink-200 to-purple-200 min-h-screen flex items-center justify-center font-sans">
+
+  <main class="bg-white rounded-3xl shadow-2xl p-8 w-full max-w-2xl space-y-6">
+    <h2 class="text-center text-3xl font-bold text-pink-600">Добро пожаловать!</h2>
+    <p class="text-center text-gray-600">Пожалуйста, заполните анкету, чтобы завершить регистрацию</p>
+
+    <!-- Аватар -->
+    <div class="flex justify-center">
+      <div id="avatarView" class="w-32 h-32 bg-gray-200 rounded-full overflow-hidden flex items-center justify-center text-5xl text-gray-500 cursor-pointer transition hover:ring-4 hover:ring-pink-400">
+        +
+      </div>
+    </div>
+
+    <!-- Поля анкеты -->
+    <div class="space-y-4">
+      <div><label class="block text-sm text-gray-700">Пол</label><span id="infoGender">-</span></div>
+      <div><label class="block text-sm text-gray-700">Страна</label><span id="infoCountry">-</span></div>
+      <div><label class="block text-sm text-gray-700">Город</label><span id="infoCity">-</span></div>
+      <div><label class="block text-sm text-gray-700">Дата рождения</label><span id="infoBirthdate">-</span></div>
+      <div><label class="block text-sm text-gray-700">Возраст</label><span id="infoAge">-</span></div>
+      <div><label class="block text-sm text-gray-700">Рост (см)</label><span id="infoHeight">-</span></div>
+      <div><label class="block text-sm text-gray-700">О себе</label><span id="infoAboutMe">-</span></div>
+    </div>
+
+    <!-- Кнопка -->
+    <div class="text-center">
+      <button id="saveProfileBtn" class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-2 rounded-xl text-lg shadow transition">
+        Завершить регистрацию
+      </button>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-5 left-1/2 transform -translate-x-1/2 z-50"></div>
+
+  <!-- Модальное окно аватара -->
+  <div id="avatarModal" class="fixed inset-0 bg-black bg-opacity-60 z-50 hidden flex items-center justify-center">
+    <div class="bg-white rounded-2xl shadow-2xl p-6 w-[90%] max-w-lg text-center relative">
+      <button id="closeAvatarModal" class="absolute top-3 right-4 text-3xl text-gray-400 hover:text-black">×</button>
+      <img id="modalAvatarImage" src="" alt="avatar" class="w-40 h-40 mx-auto rounded-full object-cover shadow mb-4" />
+      <div class="flex justify-center gap-4 mt-4">
+        <button id="updateAvatarBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-xl">Обновить</button>
+        <button id="removeAvatarBtn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl">Удалить</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

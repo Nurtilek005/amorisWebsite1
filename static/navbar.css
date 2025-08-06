@@ -1,0 +1,129 @@
+/* ===== Navbar Styles ===== */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to right, #f80019, #ff6e7f);
+  padding: 12px 24px;
+  color: #fff;
+  z-index: 1000;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 64px;
+  box-sizing: border-box;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.brand {
+  font-weight: bold;
+  font-size: 20px;
+  margin-left: 10px;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  background: none;
+  color: white;
+  border: none;
+  cursor: pointer;
+  z-index: 1002;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Ссылки */
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+/* Аватар + ник */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-info .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+}
+
+.username {
+  color: white;
+  font-weight: 600;
+}
+
+/* Кнопка выхода */
+.btn-logout {
+  background-color: #fff;
+  color: #f80019;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ===== Mobile (≤768px) ===== */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .navbar-right {
+    position: fixed;
+    top: 64px;
+    right: 0;
+    width: 240px;
+    height: calc(100vh - 64px);
+    background-color: #f80019;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 16px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 1001;
+  }
+
+  .navbar-right.open {
+    transform: translateX(0);
+  }
+
+  .nav-link, .btn-logout, .user-info {
+    width: 100%;
+    text-align: left;
+    font-size: 16px;
+  }
+
+  .user-info .avatar {
+    width: 40px;
+    height: 40px;
+  }
+}

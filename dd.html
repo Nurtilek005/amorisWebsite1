@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Профиль и анкета</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #fffdf0, #ffeedb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card-container {
+      perspective: 1200px;
+    }
+
+    .flip-card {
+      width: 360px;
+      height: 500px;
+      position: relative;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+
+    .card-container.flipped .flip-card {
+      transform: rotateY(180deg);
+    }
+
+    .card-side {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      padding: 30px;
+      box-sizing: border-box;
+    }
+
+    .front {
+      background-color: #ffffff;
+    }
+
+    .back {
+      background-color: #ffe8d2;
+      transform: rotateY(180deg);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #c12c2c;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 16px;
+      width: 100%;
+      background-color: #c12c2c;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #a01010;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card-container" id="card">
+  <div class="flip-card">
+    <!-- Анкета -->
+    <div class="card-side front">
+      <h2>Моя анкета</h2>
+      <label>Имя</label>
+      <input type="text" placeholder="Введите имя" />
+      <label>Возраст</label>
+      <input type="number" placeholder="Возраст" />
+      <label>О себе</label>
+      <textarea placeholder="Кратко о себе"></textarea>
+      <button onclick="flipCard()">Перейти к партнёру</button>
+    </div>
+
+    <!-- Профиль партнёра -->
+    <div class="card-side back">
+      <h2>Профиль партнёра</h2>
+      <label>Имя</label>
+      <input type="text" placeholder="Имя партнёра" />
+      <label>Город</label>
+      <input type="text" placeholder="Город партнёра" />
+      <label>Описание</label>
+      <textarea placeholder="Описание партнёра"></textarea>
+      <button onclick="flipCard()">Назад к анкете</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function flipCard() {
+    document.getElementById('card').classList.toggle('flipped');
+  }
+</script>
+
+</body>
+</html>

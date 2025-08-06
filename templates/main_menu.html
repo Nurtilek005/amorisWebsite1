@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amoris – Главное меню</title>
+  <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="/static/favicon.ico" type="image/x-icon">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .glow-hover {
+      transition: all 0.3s ease-in-out;
+    }
+    .glow-hover:hover {
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.5);
+      transform: translateY(-6px) scale(1.03);
+      background-color: #ffe4e6;
+    }
+  </style>
+  <link rel="stylesheet" href="/static/css/main_menu.css">
+</head>
+<body class="bg-gradient-to-br from-pink-100 via-rose-50 to-white text-gray-800 min-h-screen font-sans">
+
+  <!-- Навбар -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Главная секция -->
+  <main class="mt-28 px-4 sm:px-8 max-w-5xl mx-auto text-center">
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-pink-600 mb-4">Добро пожаловать в Amoris</h1>
+    <p class="text-gray-600 text-base sm:text-lg mb-10">Выберите, с чего начать ваш путь к любви и отношениям</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+
+      <!-- Партнёр -->
+      <a href="/partner.html" class="p-6 rounded-2xl bg-white/80 backdrop-blur shadow-lg glow-hover block">
+        <h3 class="text-xl font-semibold mb-2 flex items-center gap-2">❤️ Партнёр</h3>
+        <p class="text-sm text-gray-700">
+          Уже есть партнёр? Перейдите к вашей анкете, чату и совместным заданиям. Нет — найдите его по нику.
+        </p>
+      </a>
+
+      <!-- Знакомства -->
+      <a href="/reels.html" class="p-6 rounded-2xl bg-white/80 backdrop-blur shadow-lg glow-hover block">
+        <h3 class="text-xl font-semibold mb-2 flex items-center gap-2">🎥 Знакомства</h3>
+        <p class="text-sm text-gray-700">
+          Листайте анкеты как в TikTok — выберите того, кто откликнется сердцем. Совпадение — и вы в паре!
+        </p>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- Почему стоит выбрать нас -->
+  <section class="mt-24 px-4 sm:px-8 max-w-7xl mx-auto text-center">
+    <h2 class="text-3xl font-extrabold mb-12 text-gray-900">Почему не стоит выбрать нас?</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-left">
+
+      <!-- Блок с эффектами -->
+      <div class="p-6 rounded-2xl bg-white shadow-md glow-hover">
+        <div class="flex justify-center mb-4">
+          <img src="/static/avatars/a2.png" alt="Как начать" class="w-12 h-12 rounded-xl" />
+        </div>
+        <h3 class="text-lg font-semibold text-center mb-2">Как начать</h3>
+        <ul class="text-sm text-gray-700 list-disc list-inside space-y-1">
+          <li>Путь к здоровым отношениям</li>
+          <li>Что такое зрелые отношения</li>
+          <li>Зачем нужна анкета (осознанный выбор)</li>
+          <li>Как понять, чего ты хочешь в партнёре</li>
+          <li>Честность при заполнении анкеты</li>
+        </ul>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-white shadow-md glow-hover">
+        <div class="flex justify-center mb-4">
+          <img src="/static/avatars/a3.png" alt="Самопознание" class="w-12 h-12 rounded-xl" />
+        </div>
+        <h3 class="text-lg font-semibold text-center mb-2">Самопознание перед знакомством</h3>
+        <ul class="text-sm text-gray-700 list-disc list-inside space-y-1">
+          <li>Типы привязанности</li>
+          <li>Мои ценности и границы</li>
+          <li>Ожидания от отношений</li>
+          <li>Нужно ли мне партнёрство?</li>
+        </ul>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-white shadow-md glow-hover">
+        <div class="flex justify-center mb-4">
+          <img src="/static/avatars/a4.png" alt="Как общаться" class="w-12 h-12 rounded-xl" />
+        </div>
+        <h3 class="text-lg font-semibold text-center mb-2">Как общаться</h3>
+        <ul class="text-sm text-gray-700 list-disc list-inside space-y-1">
+          <li>Первые шаги к диалогу</li>
+          <li>Как начать переписку</li>
+          <li>Примеры хороших вопросов</li>
+          <li>Избегать шаблонов</li>
+          <li>Слушание и эмпатия</li>
+        </ul>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-white shadow-md glow-hover">
+        <div class="flex justify-center mb-4">
+          <img src="/static/avatars/a5.png" alt="Ошибки" class="w-12 h-12 rounded-xl" />
+        </div>
+        <h3 class="text-lg font-semibold text-center mb-2">Ошибки, которых стоит избегать</h3>
+        <ul class="text-sm text-gray-700 list-disc list-inside space-y-1">
+          <li>Инвестиции до встречи</li>
+          <li>Ожидания vs реальность</li>
+          <li>Манипуляции и недоступность</li>
+          <li>Поверхностный подход</li>
+        </ul>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-white shadow-md glow-hover">
+        <div class="flex justify-center mb-4">
+          <img src="/static/avatars/a6.png" alt="Цели" class="w-12 h-12 rounded-xl" />
+        </div>
+        <h3 class="text-lg font-semibold text-center mb-2">Как обсуждать цели</h3>
+        <ul class="text-sm text-gray-700 list-disc list-inside space-y-1">
+          <li>Семья, дети, свобода</li>
+          <li>Совместимость по ценностям</li>
+          <li>Если цели не совпадают</li>
+        </ul>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-white shadow-md glow-hover">
+        <div class="flex justify-center mb-4">
+          <img src="/static/avatars/a7.png" alt="Безопасность" class="w-12 h-12 rounded-xl" />
+        </div>
+        <h3 class="text-lg font-semibold text-center mb-2">Безопасность и приватность</h3>
+        <ul class="text-sm text-gray-700 list-disc list-inside space-y-1">
+          <li>Как не стать жертвой</li>
+          <li>Распознать токсичность</li>
+          <li>Не спешить с личным</li>
+          <li>Как заботиться о себе</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="mt-24 py-6 text-center text-sm text-gray-500">
+    &copy; 2025 Amoris. Все права не защищены блять.
+  </footer>
+
+  <!-- Скрипты -->
+  <script src="/static/main_menu.js"></script>
+  <script src="/static/load_navbar.js"></script>
+</body>
+</html>

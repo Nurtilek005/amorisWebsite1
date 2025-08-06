@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Добавить друга</title>
+  <link rel="stylesheet" href="/static/bootstrap.css">
+  <link rel="stylesheet" href="/static/add_friend.css">
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+  <!-- остальной контент -->
+  <script src="/static/load_navbar.js"></script>
+  <div class="container">
+    <h2>Добавить партнёра</h2>
+    <input type="text" id="searchInput" placeholder="Введите имя пользователя...">
+    <ul id="results"></ul>
+    <div id="message"></div>
+  </div>
+  <script defer src="/static/login_check.js"></script>
+  <script src="/static/add_friend.js"></script>
+  <script src="/static/bootstrap.js"></script>
+</body>
+</html>

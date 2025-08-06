@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>LoveSite – Уведомления</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="/static/notification.js"></script>
+</head>
+<body class="bg-gradient-to-br from-pink-100 to-pink-200 min-h-screen font-sans text-gray-800">
+
+  <!-- 🔝 Навбар -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- 📦 Контент -->
+  <main class="pt-24 px-4 max-w-4xl mx-auto">
+    <section class="bg-white rounded-3xl p-6 shadow-xl">
+      <h1 class="text-2xl font-bold text-pink-600 mb-6">Уведомления</h1>
+
+      <div id="notificationList" class="space-y-4">
+        <!-- Уведомления будут добавлены через JS -->
+      </div>
+
+      <div id="noNotifications" class="text-center text-gray-400 mt-8 hidden">
+        Пока нет новых уведомлений 💌
+      </div>
+    </section>
+  </main>
+
+  <!-- Скрипты -->
+  <script src="/static/load_navbar.js"></script>
+  <script src="/static/login_check.js"></script>
+</body>
+</html>

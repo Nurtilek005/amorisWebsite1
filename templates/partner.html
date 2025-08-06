@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Анкета пары</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #fffdf0, #ffeedb);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-container {
+      perspective: 1200px;
+      width: 700px;
+      height: 580px;
+    }
+    .flip-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+    .card-container.flipped .flip-card {
+      transform: rotateY(180deg);
+    }
+    .card-side {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      padding: 32px;
+      border-radius: 24px;
+      backface-visibility: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .front { background-color: #ffffff; }
+    .back { background-color: #ffe8d2; transform: rotateY(180deg); }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+      color: #c12c2c;
+    }
+    label {
+      font-weight: 600;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      color: #444;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 14px;
+      background-color: #fffdfb;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    button {
+      margin-top: 24px;
+      padding: 12px;
+      width: 100%;
+      background-color: #c12c2c;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover { background-color: #a01010; }
+  </style>
+</head>
+<body>
+
+<div class="card-container" id="card">
+  <div class="flip-card">
+    <!-- Общая анкета -->
+    <div class="card-side front">
+      <div>
+        <h2>Общая анкета</h2>
+        <label for="together_since">Вместе с</label>
+        <input id="together_since" type="date" />
+        <label for="love_language">Язык любви</label>
+        <input id="love_language" type="text" placeholder="Объятия, слова, подарки..." />
+        <label for="traditions">Традиции пары</label>
+        <textarea id="traditions" placeholder="Что вы делаете вместе регулярно"></textarea>
+        <label for="goals_year">Цели на год</label>
+        <textarea id="goals_year" placeholder="Ваши совместные цели"></textarea>
+      </div>
+      <button onclick="flipCard()">Профиль партнёра</button>
+    </div>
+
+    <!-- Профиль партнёра -->
+    <div class="card-side back">
+      <div>
+        <h2>Профиль партнёра</h2>
+        <label for="partner_name">Имя</label>
+        <input id="partner_name" type="text" placeholder="Имя партнёра" />
+        <label for="partner_age">Возраст</label>
+        <input id="partner_age" type="number" placeholder="Возраст" />
+        <label for="partner_city">Город</label>
+        <input id="partner_city" type="text" placeholder="Город" />
+        <label for="partner_country">Страна</label>
+        <input id="partner_country" type="text" placeholder="Страна" />
+        <label for="partner_purpose">Цель знакомства</label>
+        <input id="partner_purpose" type="text" placeholder="Например: семья, брак..." />
+        <label for="partner_about">О партнёре</label>
+        <textarea id="partner_about" placeholder="Описание, интересы, хобби"></textarea>
+      </div>
+      <button onclick="flipCard()">Назад к анкете</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function flipCard() {
+    document.getElementById("card").classList.toggle("flipped");
+  }
+</script>
+
+</body>
+</html>

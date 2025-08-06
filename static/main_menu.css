@@ -1,0 +1,107 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff5f8;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.brand {
+  font-weight: bold;
+  font-size: 20px;
+  margin-left: 10px;
+}
+
+
+.btn-logout {
+  background-color: #fff;
+  color: #f80019;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.main-banner {
+  margin-top: 72px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.banner-with-button {
+  width: 70%;
+  height: 400px; /* <-- фиксированная высота вместо aspect-ratio */
+  background-image: url("/static/main_banner.png");
+  background-size: cover;
+  background-position: center;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-img {
+  width: 100%;
+  max-height: 600px;
+  object-fit: cover;
+  border-radius: 24px;
+  display: block;
+}
+
+.btn-main {
+  background-color: #f80019;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 24px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-main:hover {
+  background-color: #c00014;
+}
+
+.btn-absolute {
+  position: absolute;
+  bottom: 10%;
+  left: 10%;
+  background-color: #f80019;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 24px;
+  font-weight: bold;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+
+.btn-absolute:hover {
+  background-color: #c00014;
+}
+
+
+@media (max-width: 768px) {
+  .banner-with-button {
+    width: 95%;
+    height: 240px; /* ниже для телефона */
+  }
+  .btn-absolute {
+    bottom: 5%;
+    left: 5%;
+    font-size: 15px;
+    padding: 10px 20px;
+  }
+}
+
+
+

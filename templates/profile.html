@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoveSite – Профиль</title>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="/static/profile.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="/static/profile.js?v=1.0.4"></script>
+  <style>
+    .bg-soft-gradient {
+      background: linear-gradient(to bottom right, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
+    }
+  </style>
+  <style>
+  .bg-soft-gradient {
+    background: linear-gradient(to bottom right, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
+  }
+
+  input, select, textarea {
+    background-color: #fce7f3; /* нежно-розовый фон */
+    color: #111; /* тёмный текст для читаемости */
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #777;
+  }
+</style>
+
+</head>
+<body class="bg-gradient-to-br from-pink-100 to-pink-200 min-h-screen font-sans text-gray-800">
+
+  <!-- Навбар -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Объединённый блок профиля -->
+  <main class="max-w-3xl mx-auto mt-24 px-4">
+    <div class="bg-soft-gradient text-white rounded-3xl shadow-xl p-6">
+
+      <!-- Аватар и имя -->
+      <div class="flex flex-col items-center">
+  <div id="avatarView" class="w-32 h-32 rounded-full border-4 border-white shadow mb-4 overflow-hidden bg-white">
+    <img id="profileAvatar" src="/static/avatars/default.png" class="object-cover w-full h-full" alt="avatar">
+  </div>
+
+  <div class="flex items-center space-x-2">
+    <h2 id="infoName" class="text-2xl font-bold">Имя пользователя</h2>
+    <input id="usernameInput"
+           class="hidden bg-white text-black px-3 py-1 rounded border border-gray-300 shadow-sm
+                  focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-500"
+           style="width: 200px;" />
+  </div>
+
+  <button id="editUsernameBtn"
+          title="Изменить имя"
+          class="text-white text-lg hover:text-gray-200">
+    ✎
+  </button>
+
+  <button id="saveUsernameBtn"
+          title="Сохранить имя"
+          class="hidden text-white text-lg hover:text-green-300">
+    ✅
+  </button>
+
+  <span id="usernameCooldown"
+        class="ml-2 text-sm text-gray-200 hidden">
+    можно через 7д 0ч
+  </span>
+</div>
+
+
+
+      <!-- Информация -->
+      <div id="infoView" class="text-sm sm:text-base space-y-2">
+        <p><strong>Пол:</strong> <span id="infoGender">–</span></p>
+        <p><strong>Страна:</strong> <span id="infoCountry" data-value="">–</span></p>
+        <p><strong>Город:</strong> <span id="infoCity" data-value="">–</span></p>
+        <p><strong>Дата рождения:</strong> <span id="infoBirthdate">–</span></p>
+        <p><strong>Возраст:</strong> <span id="infoAge">–</span></p>
+        <p><strong>Рост:</strong> <span id="infoHeight">–</span></p>
+        <p><strong>О себе:</strong> <span id="infoAboutMe">–</span></p>
+      </div>
+
+      <!-- Форма редактирования -->
+      <form id="editForm" class="hidden mt-6 space-y-4">
+        <input id="editGender" type="text" placeholder="Пол" class="w-full p-2 rounded text-gray-900" />
+        <input id="editCountry" type="text" placeholder="Страна" class="w-full p-2 rounded text-gray-900" />
+        <input id="editCity" type="text" placeholder="Город" class="w-full p-2 rounded text-gray-900" />
+        <input id="editBirthdate" type="date" class="w-full p-2 rounded text-gray-900" />
+        <input id="editAge" type="number" placeholder="Возраст" class="w-full p-2 rounded text-gray-900" />
+        <input id="editHeight" type="number" placeholder="Рост" class="w-full p-2 rounded text-gray-900" />
+        <textarea id="editAboutMe" placeholder="О себе" class="w-full p-2 rounded text-gray-900"></textarea>
+      </form>
+
+      <!-- Кнопки -->
+      <div class="flex justify-between items-center mt-6">
+        <button onclick="logout()" class="text-white hover:text-red-300 transition text-sm">Выйти ❤️</button>
+        <div class="space-x-2">
+          <button id="editProfileBtn" class="bg-pink-600 hover:bg-pink-700 text-white px-4 py-2 rounded-full transition">Редактировать</button>
+          <button id="saveProfileBtn" class="hidden bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-full transition">Сохранить</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50"></div>
+
+  <!-- Модалка аватара -->
+  <div id="avatarModal" class="fixed inset-0 bg-black bg-opacity-70 z-50 hidden flex items-center justify-center">
+    <div class="bg-white rounded-2xl shadow-2xl w-[90%] max-w-xl p-6 relative flex flex-col items-center">
+      <button id="closeAvatarModal" class="absolute top-3 right-3 text-3xl text-gray-400 hover:text-black">×</button>
+      <img id="modalAvatarImage" src="" alt="avatar" class="w-70 h-70 md:w-72 md:h-72 rounded-full object-cover shadow" />
+      <div class="mt-6 flex gap-4 w-full justify-center">
+        <button id="updateAvatarBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-xl text-base">Обновить</button>
+        <button id="removeAvatarBtn" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-xl text-base">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Навбар -->
+  <script src="/static/load_navbar.js"></script>
+  <script defer src="/static/login_check.js"></script>
+  <script>
+    function logout() {
+      localStorage.removeItem("currentUser");
+      window.location.href = "/login.html";
+    }
+  </script>
+
+</body>
+</html>
